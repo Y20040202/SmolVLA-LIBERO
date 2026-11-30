@@ -1,0 +1,2 @@
+LIBERO_INIT task=0 seed=1000 init_state_id=0
+                                                                                                                     [AStepping through eval batches:   0%|          | 0/2 [00:07<?, ?it/s, running_success_rate=100.0%]Stepping through eval batches:  50%|█████     | 1/2 [00:07<00:07,  7.58s/it, running_success_rate=100.0%]LIBERO_INIT task=0 seed=1001 init_state_id=1

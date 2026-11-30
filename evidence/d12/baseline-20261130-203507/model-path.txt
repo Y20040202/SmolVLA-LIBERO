@@ -1,0 +1,1 @@
+/home/ubuntu/embodied_internship/smolvla-libero-study/hf_cache/hub/models--lerobot--smolvla_libero/snapshots/a24f1f380461b665158d52acd140152c79e8b36d

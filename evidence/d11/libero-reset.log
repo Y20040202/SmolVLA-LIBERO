@@ -1,0 +1,18 @@
+EGL import OK
+GPU = NVIDIA GeForce RTX 4090
+CUDA result = 14
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /home/ubuntu/miniconda3/envs/smolvla070/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /home/ubuntu/miniconda3/envs/smolvla070/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /home/ubuntu/.cache/libero/assets
+task = pick up the black bowl between the plate and the ramekin and place it on the plate
+state = (1, 8)
+action = (7,)
+action names = ('eef.delta.x', 'eef.delta.y', 'eef.delta.z', 'eef.delta.axis_angle.x', 'eef.delta.axis_angle.y', 'eef.delta.axis_angle.z', 'gripper.command')
+saved /home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d11/image.png | shape=(360, 360, 3)
+saved /home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d11/image2.png | shape=(360, 360, 3)

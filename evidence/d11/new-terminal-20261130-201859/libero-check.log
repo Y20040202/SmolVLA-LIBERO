@@ -1,0 +1,7 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python /home/ubuntu/miniconda3/envs/smolvla070/lib/python3.12/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+LIBERO import OK
+PyTorch = 2.15.0+cu132 | GPU = NVIDIA GeForce RTX 4090
+scene = /home/ubuntu/miniconda3/envs/smolvla070/lib/python3.12/site-packages/libero/libero/assets/scenes/libero_tabletop_base_style.xml
+scene exists = False

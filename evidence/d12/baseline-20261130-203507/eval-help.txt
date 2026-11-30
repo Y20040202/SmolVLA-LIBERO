@@ -1,0 +1,92 @@
+usage: lerobot-eval [-h] [--config_path str] [--env str]
+                    [--env.type {envhub,aloha,pusht,gym_manipulator,libero,metaworld,robocasa,vlabench,isaaclab_arena,unitree_g1_mujoco,libero_plus,robocerebra,robotwin,robomme,robolab}]
+                    [--eval str] [--eval.n_episodes int]
+                    [--eval.batch_size int] [--eval.use_async_envs bool]
+                    [--eval.recording bool] [--eval.recording_repo_id [str]]
+                    [--eval.recording_private bool]
+                    [--eval.max_episode_steps [int]] [--policy str]
+                    [--policy.type {act,cosmos3_nano,cosmos3_edge,diffusion,dm05,eo1,evo1,fastwam,pi05,fineart_vla,flux3,g05,gaussian_actor,groot,lawam,lingbot_va,lingbot_vla_v2,longwam,molmoact2,multi_task_dit,pi0,pi0_fast,smolvla,tdmpc,vla_jepa,vqbet,wall_oss_05,wall_x,xvla}]
+                    [--output_dir [Path]] [--job_name [str]] [--seed [int]]
+                    [--tf32 [bool]] [--rename_map dict[str,str]]
+                    [--trust_remote_code bool]
+
+options:
+  -h, --help            show this help message and exit
+  --config_path str     Path for a config file to parse with draccus (default:
+                        None)
+  --env str             Config file for env (default: None)
+  --eval str            Config file for eval (default: None)
+  --policy str          Config file for policy (default: None)
+
+EvalPipelineConfig:
+
+  --output_dir [Path]
+  --job_name [str]
+  --seed [int]          
+  --tf32 [bool]         TF32 in float32 matmuls and cuDNN convolutions on
+                        Ampere and newer GPUs. (default: True)
+  --rename_map dict[str,str]
+                        Rename map for the observation to override the image
+                        and state keys (default: {})
+  --trust_remote_code bool
+                        Explicit consent to execute remote code from the Hub
+                        (required for hub environments). (default: False)
+
+EnvConfig ['env']:
+  
+  Either the repo ID of a model hosted on the Hub or a path to a directory containing weights
+  saved using `Policy.save_pretrained`. If not provided, the policy is initialized from scratch
+  (useful for debugging). This argument is mutually exclusive with `--config`.
+
+  --env.type {envhub,aloha,pusht,gym_manipulator,libero,metaworld,robocasa,vlabench,isaaclab_arena,unitree_g1_mujoco,libero_plus,robocerebra,robotwin,robomme,robolab}
+                        Which type of EnvConfig ['env'] to use (default: None)
+
+EvalConfig ['eval']:
+
+  --eval.n_episodes int
+  --eval.batch_size int
+                        `batch_size` specifies the number of environments to
+                        use in a gym.vector.VectorEnv. Set to 0 for auto-
+                        tuning based on available CPU cores and n_episodes.
+                        (default: 0)
+  --eval.use_async_envs bool
+                        `use_async_envs` specifies whether to use asynchronous
+                        environments (multiprocessing). Defaults to True;
+                        automatically downgraded to SyncVectorEnv when
+                        batch_size=1. (default: True)
+  --eval.recording bool
+                        Whether to record eval rollouts as a LeRobot dataset
+                        on disk. (default: False)
+  --eval.recording_repo_id [str]
+                        If set, push recorded eval datasets to the Hub under
+                        this repo id (one repo per task, suffixed by task and
+                        env index). Requires recording=true. (default: None)
+  --eval.recording_private bool
+                        Whether the pushed recording repositories should be
+                        private. (default: False)
+  --eval.max_episode_steps [int]
+                        Cap each episode at this many steps (the env's own
+                        limit still applies when lower). For quick end-to-end
+                        checks such as CI; success rates from capped episodes
+                        are not meaningful. (default: None)
+
+Optional ['policy']:
+
+PreTrainedConfig ['policy']:
+  
+      Base configuration class for policy models.
+  
+      Args:
+          n_obs_steps: Number of environment steps worth of observations to pass to the policy (takes the
+              current step and additional steps going back).
+          input_features: A dictionary defining the PolicyFeature of the input data for the policy. The key represents
+              the input data name, and the value is PolicyFeature, which consists of FeatureType and shape attributes.
+          output_features: A dictionary defining the PolicyFeature of the output data for the policy. The key represents
+              the output data name, and the value is PolicyFeature, which consists of FeatureType and shape attributes.
+          normalization_mapping: A dictionary that maps from a str value of FeatureType (e.g., "STATE", "VISUAL") to
+              a corresponding NormalizationMode (e.g., NormalizationMode.MIN_MAX)
+      
+
+  --policy.type {act,cosmos3_nano,cosmos3_edge,diffusion,dm05,eo1,evo1,fastwam,pi05,fineart_vla,flux3,g05,gaussian_actor,groot,lawam,lingbot_va,lingbot_vla_v2,longwam,molmoact2,multi_task_dit,pi0,pi0_fast,smolvla,tdmpc,vla_jepa,vqbet,wall_oss_05,wall_x,xvla}
+                        Which type of PreTrainedConfig ['policy'] to use
+                        (default: None)
