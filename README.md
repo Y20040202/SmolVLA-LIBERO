@@ -4,6 +4,8 @@
 
 > pick up the black bowl between the plate and the ramekin and place it on the plate
 
+D12 的[两条回合记录](evidence/d12/reported-episodes.csv)转录自服务器审计结果。
+
 ## D13 从新终端开始
 
 先登录已完成 D12 的 Ubuntu GPU 服务器。以下命令沿用安装了 LeRobot v0.7.0 的 `smolvla070` 环境和原项目目录。
@@ -53,5 +55,15 @@ python -u scripts/d13.py train --base-policy "$d12_model"
 | `evidence/d13/lora-smoke-*/adapters.json` | 同时含有 adapter 配置和权重的检查点目录 |
 
 看到 `Adapter:` 路径后核对训练日志是否完成 100 步、loss 是否有限，再将该路径用于 D14 的新进程重载。数据、缓存、模型和视频保存在服务器原项目中。
+
+## 同步 D11 和 D12 的实验文件
+
+在 Ubuntu 服务器的 `SmolVLA-LIBERO` 仓库目录内执行。
+
+```bash
+git pull --ff-only && python3 scripts/sync_d11_d12.py
+```
+
+脚本从原项目查找 D11 记录、D12 评测 JSON、初态文件和回放，用独立的临时检出将找到的文件提交到 GitHub 的 `main` 分支。终端会显示两阶段各自找到的文件数和仓库提交号。常见访问令牌和带凭据的链接会在公开副本中遮盖。
 
 [LeRobot PEFT 文档](https://huggingface.co/docs/lerobot/peft_training) · [固定的 LIBERO 数据版本](https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)
