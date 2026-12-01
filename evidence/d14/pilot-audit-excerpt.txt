@@ -1,0 +1,4 @@
+Loading policy's PEFT adapter.
+LIBERO_INIT task=0 seed=1000 init_state_id=0
+LIBERO_INIT task=0 seed=1001 init_state_id=1
+Success rate 100.0% (2/2 episodes, 95% Wilson interval 34.2% to 100.0%)

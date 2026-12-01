@@ -1,28 +1,38 @@
 # SmolVLA-LIBERO
 
-一、项目背景与目标
+## 实测结果
+
+| 实验 | 对照 | 实测结果 |
+| --- | --- | --- |
+| D14 权重重载 | 公开基线与 100 步 LoRA | 同一批 10 个初态上均为 **10/10** |
+| D15 指令敏感性 | 固定 LoRA，替换任务指令 | 原句 **10/10**、留出改写 **7/10** |
+| D15 同预算增强 | 只用原句训练与加入同义改写训练，各 1000 步 | 留出改写 **7/10 → 10/10**，原句 **9/10 → 8/10** |
+
+D15 结果来自 LIBERO Spatial 的单个黑碗任务、十个配对初态及一条留出改写。[实验结果与证据](docs/smolvla-results.md) · [训练与评测复现](docs/d15-prompt-ablation.md)
+
+## 项目背景与目标
 
 在具身智能桌面操作任务中，传统视觉模仿学习（如 ACT）通常只能针对单一固定任务工作，无法根据自然语言切换目标；而大型 VLA（7B+ 参数）又难以部署到消费级显卡或机器人边缘上位机。
 
 本项目选用轻量级开源模型 SmolVLA（451M 参数） 与 LIBERO-Spatial 仿真基准，目标是打通一条完全可复现、可审计、可定量归因的端到端 VLA 研发闭环：
 
-    在单张 RTX 4090 上打通双目相机 + 语言条件的闭环仿真推理；
+- 在单张 RTX 4090 上打通双路相机 + 语言条件的闭环仿真推理；
 
-    实现严格防泄漏的数据筛选、轻量化 LoRA 微调与独立进程权重重载；
+- 实现严格防泄漏的数据筛选、轻量化 LoRA 微调与独立进程权重重载；
 
-    定量诊断模型在语义等价指令改写下的脆弱性，并通过可控消融实验修复该短板。
+- 定量诊断模型在语义等价指令改写下的脆弱性，并通过可控消融实验评估改写训练对原句和留出改写的影响。
 
-二、模型架构与实验底座
+## 模型架构与实验底座
 
-    软硬件环境：Ubuntu 24.04 + NVIDIA RTX 4090（24 GB），Conda 环境 smolvla070，LeRobot v0.7.0，MuJoCo 无头 GPU 离屏渲染（MUJOCO_GL=egl）。
+- 软硬件环境：Ubuntu 24.04 + NVIDIA RTX 4090（24 GB），Conda 环境 smolvla070，LeRobot v0.7.0，MuJoCo 无头 GPU 离屏渲染（MUJOCO_GL=egl）。
 
-    模型结构：基座锁定 lerobot/smolvla_libero（快照 a24f1f3），总参数 450,788,832。前半段为裁剪至 16 层的多模态主干 SmolVLM2-500M-Video-Instruct，负责融合视觉与语言语义；后半段为基于 Flow Matching 的 Action Expert，一次预测未来 50 步连续相对增量动作（n_action_steps=50，20 Hz 闭环执行）。
+- 模型结构：基座锁定 lerobot/smolvla_libero（快照 a24f1f3），总参数 450,788,832。前半段为裁剪至 16 层的多模态主干 SmolVLM2-500M-Video-Instruct，负责融合视觉与语言语义；后半段为基于 Flow Matching 的 Action Expert，一次预测未来 50 步连续相对增量动作（n_action_steps=50，20 Hz 闭环执行）。
 
-    观测与任务接口：
+- 观测与任务接口：
 
-        输入：第三人称主视角（camera1）+ 腕部特写视角（camera2）+ 8 维机械臂自身状态（observation.state）+ 英文任务指令。
+  - 输入：第三人称主视角（camera1）+ 腕部特写视角（camera2）+ 8 维机械臂自身状态（observation.state）+ 英文任务指令。
 
-        目标任务：libero_spatial 0 号任务（数据集 task_index=34），原文指令为 "pick up the black bowl between the plate and the ramekin and place it on the plate"。
+  - 目标任务：libero_spatial 0 号任务（数据集 task_index=34），原文指令为 "pick up the black bowl between the plate and the ramekin and place it on the plate"。
 在 LIBERO Spatial 上用公开检查点 `lerobot/smolvla_libero` 建立闭环基线，再做单任务 LoRA 适配。项目用相同的仿真初态比较基线与适配后的策略，并测试保义改写是否影响任务成功率。
 
 > pick up the black bowl between the plate and the ramekin and place it on the plate
@@ -33,9 +43,9 @@
 | --- | --- | --- |
 | [D11 仿真与输入校验](#d11-仿真与输入校验) | 验证 CUDA、场景加载、两路图像及状态和动作接口 | 已完成，实测证据已入库 |
 | [D12 公开策略闭环基线](#d12-公开策略闭环基线) | 跑通 `libero_spatial_0`，记录检查点、初态和回放 | 已完成，冒烟评测 **2/2 成功** |
-| [D13 单任务 LoRA](#d13-单任务-lora) | 冻结示范分组，跑 100 步训练并保存 adapter | 复现入口已就绪，待服务器实跑 |
-| [D14 重载与配对评测](#d14-重载与配对评测) | 在新进程重载 adapter，对比两组策略 | 待实施 |
-| [D15 指令改写测试](#d15-指令改写测试) | 固定策略和场景，比较原句与保义改写 | 待实施 |
+| [D13 单任务 LoRA](#d13-单任务-lora) | 冻结示范分组，跑 100 步训练并保存 adapter | 已完成 100 步训练，已保存 adapter |
+| [D14 重载与配对评测](#d14-重载与配对评测) | 在新进程重载 adapter，对比两组策略 | 已完成 10 对闭环评测 |
+| [D15 指令改写测试](#d15-指令改写测试) | 比较同策略下的指令敏感性及同预算训练增强 | 已完成指令对照和两轮增强实验 |
 
 ## D11 仿真与输入校验
 
@@ -81,15 +91,17 @@ python -u scripts/d13.py train \
 | `evidence/d13/lora-smoke-*/train.log` | 100 步完成、loss 有限及可训练参数量 |
 | `evidence/d13/lora-smoke-*/adapters.json` | 包含 adapter 配置和权重的检查点目录 |
 
-[训练入口](scripts/d13.py) · [固定的 LIBERO 数据版本](https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)
+[训练入口](scripts/d13.py) · [训练完成记录](evidence/d13/reported-training.json) · [固定的 LIBERO 数据版本](https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)
 
 ## D14 重载与配对评测
 
-在新进程加载 D13 adapter。先用 D12 的两个初态逐一对齐公开基线和 LoRA 策略，扩展测评时给两组使用同一份初态与 seed 清单。验收产物为逐回合对照 CSV、成功数与分母、成功与失败之间的翻转数，以及代表性配对回放。
+D13 adapter 已在独立进程重载。先用 D12 的初态 0、1 验证闭环，再扩展为 10 对初态，按实际初态日志匹配公开基线和 LoRA 的回合。[重载与初态日志](evidence/d14/pilot-audit-excerpt.txt) · [配对成绩记录](evidence/d14/reported-paired-results.csv)
 
 ## D15 指令改写测试
 
-用同一检查点、仿真任务、初态和 seed，分别执行原指令与一条保义改写。在策略预处理前记录实际输入文本，保持目标物体、空间关系和放置位置一致。验收产物为原句与改写记录、配对结果及回放。
+固定 LoRA 权重、任务、相机、seed 和初态，记录预处理器实际收到的原句和留出改写。初态 2、4、8 在改写条件下转为失败。[十对初态结果](evidence/d15/original-rewrite-pairs.csv) · [实际输入与成功率](evidence/d15/prompt-audit-excerpt.txt)
+
+同预算的两组 LoRA 都从 D12 基座开始，沿用 D13 的 36 条轨迹、batch 16 和 1000 步。增强只作用于训练输入文本。两组分别评测原句与留出改写。实验入口会检查实际采样帧顺序、评测文本和初态。[增强结果](evidence/d15/reported-ablation.csv) · [运行说明](docs/d15-prompt-ablation.md)
 
 ## 仓库与证据同步
 
@@ -101,10 +113,12 @@ git clone git@github.com:Y20040202/SmolVLA-LIBERO.git
 cd SmolVLA-LIBERO
 ```
 
-在仓库目录内同步原服务器项目的 D11 和 D12 证据。
+在服务器的仓库目录内按阶段同步。D11–D12 沿用默认同步范围。D13–D15 模式收集运行配置、训练与评测日志、逐回合 CSV 和代表性回放。
 
 ```bash
-git pull --ff-only && python3 scripts/sync_d11_d12.py
+git pull --ff-only && python3 scripts/sync_d11_d12.py --stages d13-d15
 ```
+
+仓库可直接查阅已提取的 D15 配对记录和终端成绩汇总。同步命令用于补充服务器原始产物与配置。[证据来源与原始目录](docs/smolvla-results.md#原始证据与复现)
 
 [服务器证据同步脚本](scripts/sync_d11_d12.py) · [LeRobot PEFT 文档](https://huggingface.co/docs/lerobot/peft_training)

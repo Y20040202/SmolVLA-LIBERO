@@ -1,0 +1,9 @@
+run_id,arm,prompt,successful,total,provenance
+ablation-9dazlq6k,control,original,9,10,server_terminal_summary
+ablation-9dazlq6k,control,rewrite,7,10,server_terminal_summary
+ablation-9dazlq6k,augmented,original,8,10,server_terminal_summary
+ablation-9dazlq6k,augmented,rewrite,9,10,server_terminal_summary
+ablation-5qxypnlx,control,original,9,10,server_terminal_summary
+ablation-5qxypnlx,control,rewrite,7,10,server_terminal_summary
+ablation-5qxypnlx,augmented,original,8,10,server_terminal_summary
+ablation-5qxypnlx,augmented,rewrite,10,10,server_terminal_summary

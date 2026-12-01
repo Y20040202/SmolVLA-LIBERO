@@ -1,0 +1,4 @@
+POLICY_INPUT_PROMPT mode=original task='pick up the black bowl between the plate and the ramekin and place it on the plate'
+INFO 2026-12-01 14:48:24 bot_eval.py:911 Success rate 100.0% (10/10 episodes, 95% Wilson interval 72.2% to 100.0%)
+POLICY_INPUT_PROMPT mode=rewrite task='Place the black bowl that is between the plate and the ramekin onto the plate.'
+INFO 2026-12-01 14:49:55 bot_eval.py:911 Success rate 70.0% (7/10 episodes, 95% Wilson interval 39.7% to 89.2%)

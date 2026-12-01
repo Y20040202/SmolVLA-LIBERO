@@ -1,4 +1,4 @@
-"""Sync existing D11 and D12 evidence from the simulation server."""
+"""Sync selected experiment evidence from the simulation server."""
 
 import argparse
 import os
@@ -16,6 +16,17 @@ D11_ROOT_FILES = (
 )
 TEXT_SUFFIXES = {".txt", ".log", ".json", ".jsonl", ".csv", ".tsv", ".md", ".yaml", ".yml"}
 MEDIA_SUFFIXES = {".mp4", ".png", ".jpg", ".jpeg"}
+STAGE_GROUPS = {"d11-d12": ("D11", "D12"), "d13-d15": ("D13", "D14", "D15")}
+LATER_FILES = {
+    "D13": {"candidates.json", "split.json", "command.json", "adapters.json", "train.log"},
+    "D14": {"baseline.log", "lora.log", "eval-lora.log", "eval_info.json", "task_descriptions.json"},
+    "D15": {
+        "plan.json", "split.json", "summary.json", "paired-results.csv", "trained.json",
+        "evaluated.json", "train.log", "eval.log", "samples.csv", "command.json", "eval_prompt.py",
+        "original.log", "rewrite.log", "eval_info.json", "task_descriptions.json", "adapter_config.json",
+    },
+}
+D15_FAILURE_REPLAYS = {f"eval_episode_{index}.mp4" for index in (2, 4, 8)}
 TOKEN = re.compile(rb"\b(?:hf_|gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}\b")
 URL_AUTH = re.compile(rb"(https?://)[^/\s:@]+:[^/\s@]+@")
 
@@ -26,13 +37,29 @@ def git(*args, cwd=None, capture=False, check=True):
     )
 
 
-def evidence_paths(root):
-    groups = {
-        "D11": [*(root / "d11").rglob("*"), *(root / name for name in D11_ROOT_FILES)],
-        "D12": [*(root / "d12").rglob("*"), *root.glob("initial-states.csv")],
-    }
-    for output in root.glob("baseline-smoke-*"):
-        groups["D12"].extend(output.rglob("*") if output.is_dir() else [output])
+def later_file(stage, path):
+    if path.name in LATER_FILES[stage] or path.name.endswith("-initial-states.txt"):
+        return True
+    if len(path.parts) < 4:
+        return False
+    _, run, condition, *_ = path.parts
+    if stage == "D14":
+        return (run.startswith("paired10-") and condition in ("baseline", "lora")
+                and path.name == "eval_episode_0.mp4")
+    if stage == "D15":
+        return (run == "prompt-20261201-144715" and condition in ("original", "rewrite")
+                and path.name in D15_FAILURE_REPLAYS)
+    return False
+
+
+def evidence_paths(root, stages=STAGE_GROUPS["d11-d12"]):
+    groups = {stage: list((root / stage.lower()).rglob("*")) for stage in stages}
+    if "D11" in groups:
+        groups["D11"].extend(root / name for name in D11_ROOT_FILES)
+    if "D12" in groups:
+        groups["D12"].extend(root.glob("initial-states.csv"))
+        for output in root.glob("baseline-smoke-*"):
+            groups["D12"].extend(output.rglob("*") if output.is_dir() else [output])
     for stage, paths in groups.items():
         for path in sorted(set(paths)):
             relative = path.relative_to(root)
@@ -40,7 +67,10 @@ def evidence_paths(root):
                 continue
             if path.is_symlink() or not path.resolve().is_relative_to(root):
                 continue
-            if path.suffix.lower() not in TEXT_SUFFIXES | MEDIA_SUFFIXES:
+            if stage in LATER_FILES:
+                if not later_file(stage, relative):
+                    continue
+            elif path.suffix.lower() not in TEXT_SUFFIXES | MEDIA_SUFFIXES:
                 continue
             if path.stat().st_size > MAX_FILE_SIZE:
                 print(f"Skipped file above GitHub's limit: {path}", flush=True)
@@ -61,12 +91,14 @@ def copy_evidence(source, target):
     target.write_bytes(sanitized)
 
 
-def sync(root):
-    matches = list(evidence_paths(root))
-    counts = {stage: sum(item[0] == stage for item in matches) for stage in ("D11", "D12")}
-    print(f"Server files eligible for sync: D11={counts['D11']}, D12={counts['D12']}", flush=True)
+def sync(root, stages=STAGE_GROUPS["d11-d12"]):
+    matches = list(evidence_paths(root, stages))
+    counts = {stage: sum(item[0] == stage for item in matches) for stage in stages}
+    counts_text = ", ".join(f"{stage}={count}" for stage, count in counts.items())
+    stage_label = "–".join((stages[0], stages[-1]))
+    print(f"Server files eligible for sync: {counts_text}", flush=True)
     if not matches:
-        raise ValueError(f"No D11 or D12 files were found in {root}")
+        raise ValueError(f"No {stage_label} files were found in {root}")
 
     with TemporaryDirectory(prefix="smolvla-sync-") as directory:
         checkout = Path(directory) / "repo"
@@ -82,13 +114,13 @@ def sync(root):
             git(
                 "-c", "user.name=Y20040202", "-c",
                 "user.email=297362229+Y20040202@users.noreply.github.com",
-                "commit", "--quiet", "-m", "Sync D11 and D12 server experiment evidence", cwd=checkout,
+                "commit", "--quiet", "-m", f"Sync {stage_label} server experiment evidence", cwd=checkout,
             )
             git("push", "origin", f"HEAD:refs/heads/{BRANCH}", cwd=checkout)
         else:
             changed.check_returncode()
         sha = git("rev-parse", "HEAD", cwd=checkout, capture=True).stdout.strip()
-        print(f"GitHub {BRANCH} at {sha}. Compared D11={counts['D11']}, D12={counts['D12']}.")
+        print(f"GitHub {BRANCH} at {sha}. Compared {counts_text}.")
 
 
 def main():
@@ -96,9 +128,10 @@ def main():
     parser.add_argument("--project-root", type=Path, default=os.environ.get(
         "VLA_ROOT", str(Path.home() / "embodied_internship/smolvla-libero-study")
     ))
+    parser.add_argument("--stages", choices=tuple(STAGE_GROUPS), default="d11-d12")
     args = parser.parse_args()
     try:
-        sync(args.project_root.expanduser().resolve() / "evidence")
+        sync(args.project_root.expanduser().resolve() / "evidence", STAGE_GROUPS[args.stages])
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Sync failed: {error}\n")
 

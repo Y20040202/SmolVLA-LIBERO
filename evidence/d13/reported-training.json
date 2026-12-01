@@ -1,0 +1,9 @@
+{
+  "provenance": "Reported server terminal completion and adapter path",
+  "run_id": "lora-smoke-20261201T061550723734Z",
+  "observed_checkpoint_step": 100,
+  "base_repo": "lerobot/smolvla_libero",
+  "base_revision": "a24f1f380461b665158d52acd140152c79e8b36d",
+  "adapter_path": "outputs/lora-smoke-20261201T061550723734Z/checkpoints/000100/pretrained_model",
+  "training_episodes_reported": 36
+}

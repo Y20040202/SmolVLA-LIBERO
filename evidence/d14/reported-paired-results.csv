@@ -1,0 +1,5 @@
+comparison,condition,successful,total,provenance
+pilot_2,public_baseline,2,2,d12_eval_info
+pilot_2,d13_lora,2,2,d14_eval_log_excerpt
+paired10-20261201-143558,public_baseline,10,10,server_terminal_summary
+paired10-20261201-143558,d13_lora,10,10,server_terminal_summary
