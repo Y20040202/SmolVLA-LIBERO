@@ -1,5 +1,28 @@
 # SmolVLA-LIBERO
 
+一、项目背景与目标
+
+在具身智能桌面操作任务中，传统视觉模仿学习（如 ACT）通常只能针对单一固定任务工作，无法根据自然语言切换目标；而大型 VLA（7B+ 参数）又难以部署到消费级显卡或机器人边缘上位机。
+
+本项目选用轻量级开源模型 SmolVLA（451M 参数） 与 LIBERO-Spatial 仿真基准，目标是打通一条完全可复现、可审计、可定量归因的端到端 VLA 研发闭环：
+
+    在单张 RTX 4090 上打通双目相机 + 语言条件的闭环仿真推理；
+
+    实现严格防泄漏的数据筛选、轻量化 LoRA 微调与独立进程权重重载；
+
+    定量诊断模型在语义等价指令改写下的脆弱性，并通过可控消融实验修复该短板。
+
+二、模型架构与实验底座
+
+    软硬件环境：Ubuntu 24.04 + NVIDIA RTX 4090（24 GB），Conda 环境 smolvla070，LeRobot v0.7.0，MuJoCo 无头 GPU 离屏渲染（MUJOCO_GL=egl）。
+
+    模型结构：基座锁定 lerobot/smolvla_libero（快照 a24f1f3），总参数 450,788,832。前半段为裁剪至 16 层的多模态主干 SmolVLM2-500M-Video-Instruct，负责融合视觉与语言语义；后半段为基于 Flow Matching 的 Action Expert，一次预测未来 50 步连续相对增量动作（n_action_steps=50，20 Hz 闭环执行）。
+
+    观测与任务接口：
+
+        输入：第三人称主视角（camera1）+ 腕部特写视角（camera2）+ 8 维机械臂自身状态（observation.state）+ 英文任务指令。
+
+        目标任务：libero_spatial 0 号任务（数据集 task_index=34），原文指令为 "pick up the black bowl between the plate and the ramekin and place it on the plate"。
 在 LIBERO Spatial 上用公开检查点 `lerobot/smolvla_libero` 建立闭环基线，再做单任务 LoRA 适配。项目用相同的仿真初态比较基线与适配后的策略，并测试保义改写是否影响任务成功率。
 
 > pick up the black bowl between the plate and the ramekin and place it on the plate
