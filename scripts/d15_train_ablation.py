@@ -29,8 +29,8 @@ HELD_OUT = "Place the black bowl that is between the plate and the ramekin onto 
 PROMPTS = (TASK, *TRAIN_PARAPHRASES)
 ARMS = ("control", "augmented")
 MODES = ("original", "rewrite")
-STEPS = 500
-BATCH_SIZE = 4
+STEPS = 1000
+BATCH_SIZE = 16
 D13_RUN = "lora-smoke-20261201T061550723734Z"
 D15_RUN = "prompt-20261201-144715"
 INIT_STATES = [(0, SEED + index, index) for index in range(10)]
@@ -47,9 +47,10 @@ def training_batch(batch, episodes, rng):
     episode_ids = list(map(int, batch["episode_index"]))
     task_ids = list(map(int, batch["task_index"]))
     tasks = batch["task"]
-    if len(tasks) != BATCH_SIZE or any(len(items) != len(tasks)
-                                       for items in (frame_ids, episode_ids, task_ids)):
-        raise ValueError("Expected a full training batch of four samples")
+    if not 1 <= len(tasks) <= BATCH_SIZE or any(
+        len(items) != len(tasks) for items in (frame_ids, episode_ids, task_ids)
+    ):
+        raise ValueError(f"Expected a consistent training batch of 1 to {BATCH_SIZE} samples")
     if any(ep not in episodes for ep in episode_ids):
         raise ValueError("A sampled episode is outside the frozen D13 training split")
     if any(index != TASK_INDEX or normalize(text) != normalize(TASK)
@@ -204,12 +205,16 @@ def training_result(run, arm, base, split_path):
     if Path(read_json(adapter / "adapter_config.json")["base_model_name_or_path"]).resolve() != base.resolve():
         raise ValueError(f"Adapter points to a different base checkpoint: {adapter}")
     with trace.open(newline="", encoding="utf-8") as stream:
-        counts = Counter(row["prompt_id"] for row in csv.DictReader(stream))
-    if (sum(counts.values()) != STEPS * BATCH_SIZE
+        rows = list(csv.DictReader(stream))
+    counts = Counter(row["prompt_id"] for row in rows)
+    batch_sizes = Counter(int(row["step"]) for row in rows)
+    if (set(batch_sizes) != set(range(1, STEPS + 1))
+            or any(size > BATCH_SIZE for size in batch_sizes.values())
             or set(counts) != ({"0"} if arm == "control" else set(map(str, range(len(PROMPTS)))))):
         raise ValueError(f"Training sample counts did not verify. See {trace}")
     result = {"adapter": str(adapter), "trace": str(trace), "log": str(log),
-              "final_logged_loss": losses[-1], "parameters": parameters, "prompt_counts": dict(counts)}
+              "final_logged_loss": losses[-1], "parameters": parameters, "prompt_counts": dict(counts),
+              "sample_count": len(rows), "short_batches": sum(size < BATCH_SIZE for size in batch_sizes.values())}
     write_json(finished, result)
     return result
 
