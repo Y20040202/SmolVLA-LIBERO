@@ -1,0 +1,22 @@
+{
+  "adapter": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/augmented/train-6syi0w4z/output/checkpoints/001000/pretrained_model",
+  "trace": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/augmented/train-6syi0w4z/samples.csv",
+  "log": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/augmented/train-6syi0w4z/train.log",
+  "final_logged_loss": 0.101,
+  "parameters": [
+    742656,
+    450788832
+  ],
+  "prompt_counts": {
+    "1": 1191,
+    "2": 1139,
+    "4": 1113,
+    "5": 1150,
+    "0": 8032,
+    "6": 1139,
+    "3": 1166,
+    "7": 1058
+  },
+  "sample_count": 15988,
+  "short_batches": 4
+}

@@ -1,0 +1,55 @@
+{
+  "success_counts": {
+    "d13_original": 10,
+    "d13_rewrite": 7,
+    "control_original": 9,
+    "control_rewrite": 7,
+    "augmented_original": 8,
+    "augmented_rewrite": 9
+  },
+  "episodes_per_condition": 10,
+  "rewrite_fail_to_pass": [
+    4,
+    8
+  ],
+  "rewrite_pass_to_fail": [],
+  "training": {
+    "control": {
+      "adapter": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/control/train-fnr33gt0/output/checkpoints/001000/pretrained_model",
+      "trace": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/control/train-fnr33gt0/samples.csv",
+      "log": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/control/train-fnr33gt0/train.log",
+      "final_logged_loss": 0.083,
+      "parameters": [
+        742656,
+        450788832
+      ],
+      "prompt_counts": {
+        "0": 15988
+      },
+      "sample_count": 15988,
+      "short_batches": 4
+    },
+    "augmented": {
+      "adapter": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/augmented/train-n0c5el8r/output/checkpoints/001000/pretrained_model",
+      "trace": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/augmented/train-n0c5el8r/samples.csv",
+      "log": "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-9dazlq6k/augmented/train-n0c5el8r/train.log",
+      "final_logged_loss": 0.101,
+      "parameters": [
+        742656,
+        450788832
+      ],
+      "prompt_counts": {
+        "1": 1665,
+        "2": 1723,
+        "4": 1626,
+        "5": 1720,
+        "0": 4122,
+        "6": 1738,
+        "3": 1723,
+        "7": 1671
+      },
+      "sample_count": 15988,
+      "short_batches": 4
+    }
+  }
+}

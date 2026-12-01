@@ -1,0 +1,22 @@
+[
+  "/home/ubuntu/miniconda3/envs/smolvla070/bin/lerobot-train",
+  "--policy.path=/home/ubuntu/embodied_internship/smolvla-libero-study/hf_cache/hub/models--lerobot--smolvla_libero/snapshots/a24f1f380461b665158d52acd140152c79e8b36d",
+  "--policy.device=cuda",
+  "--policy.push_to_hub=false",
+  "--dataset.repo_id=lerobot/libero",
+  "--dataset.revision=a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "--dataset.episodes=[1272,1273,1275,1282,1327,1344,1347,1352,1379,1382,1395,1397,1401,1410,1425,1449,1450,1491,1493,1504,1506,1527,1560,1567,1568,1574,1579,1589,1597,1602,1615,1617,1642,1660,1672,1679]",
+  "--dataset.video_backend=pyav",
+  "--rename_map={\"observation.images.image\":\"observation.images.camera1\",\"observation.images.image2\":\"observation.images.camera2\"}",
+  "--peft.method_type=LORA",
+  "--peft.r=16",
+  "--peft.lora_alpha=16",
+  "--steps=100",
+  "--batch_size=1",
+  "--num_workers=0",
+  "--save_freq=100",
+  "--log_freq=10",
+  "--env_eval_freq=0",
+  "--seed=1000",
+  "--output_dir=/home/ubuntu/embodied_internship/smolvla-libero-study/outputs/lora-smoke-20261201T060649084429Z"
+]

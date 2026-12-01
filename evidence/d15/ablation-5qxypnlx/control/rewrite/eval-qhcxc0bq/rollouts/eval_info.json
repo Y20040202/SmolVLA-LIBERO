@@ -1,0 +1,118 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "max_rewards": [
+          1.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ],
+        "successes": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "video_paths": [
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_0.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_1.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_2.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_3.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_4.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_5.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_6.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_7.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_8.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_9.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 10,
+      "n_success": 7,
+      "pc_success": 70.0,
+      "pc_success_ci95": [
+        39.677814746114535,
+        89.2208732593699
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 0.7,
+      "avg_max_reward": 0.7,
+      "pc_success": 70.0,
+      "n_episodes": 10,
+      "n_success": 7,
+      "pc_success_ci95": [
+        39.677814746114535,
+        89.2208732593699
+      ],
+      "video_paths": [
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_0.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_1.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_2.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_3.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_4.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_5.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_6.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_7.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_8.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_9.mp4"
+      ],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 0.7,
+    "avg_max_reward": 0.7,
+    "pc_success": 70.0,
+    "n_episodes": 10,
+    "n_success": 7,
+    "pc_success_ci95": [
+      39.677814746114535,
+      89.2208732593699
+    ],
+    "eval_s": 74.30258131027222,
+    "eval_ep_s": 7.4302582263946535,
+    "video_paths": [
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_0.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_1.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_2.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_3.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_4.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_5.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_6.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_7.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_8.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/control/rewrite/eval-qhcxc0bq/rollouts/videos/libero_spatial_0/eval_episode_9.mp4"
+    ],
+    "predicted_video_paths": []
+  }
+}

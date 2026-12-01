@@ -1,0 +1,118 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_spatial",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "successes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "video_paths": [
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_0.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_1.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_2.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_3.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_4.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_5.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_6.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_7.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_8.mp4",
+          "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_9.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 10,
+      "n_success": 10,
+      "pc_success": 100.0,
+      "pc_success_ci95": [
+        72.24672001371108,
+        100.0
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_spatial": {
+      "avg_sum_reward": 1.0,
+      "avg_max_reward": 1.0,
+      "pc_success": 100.0,
+      "n_episodes": 10,
+      "n_success": 10,
+      "pc_success_ci95": [
+        72.24672001371108,
+        100.0
+      ],
+      "video_paths": [
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_0.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_1.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_2.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_3.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_4.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_5.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_6.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_7.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_8.mp4",
+        "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_9.mp4"
+      ],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 1.0,
+    "avg_max_reward": 1.0,
+    "pc_success": 100.0,
+    "n_episodes": 10,
+    "n_success": 10,
+    "pc_success_ci95": [
+      72.24672001371108,
+      100.0
+    ],
+    "eval_s": 50.56395864486694,
+    "eval_ep_s": 5.056395936012268,
+    "video_paths": [
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_0.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_1.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_2.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_3.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_4.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_5.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_6.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_7.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_8.mp4",
+      "/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d14/paired10-20261201-143558/lora/videos/libero_spatial_0/eval_episode_9.mp4"
+    ],
+    "predicted_video_paths": []
+  }
+}

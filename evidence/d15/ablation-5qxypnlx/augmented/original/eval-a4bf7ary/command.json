@@ -1,0 +1,23 @@
+[
+  "/home/ubuntu/miniconda3/envs/smolvla070/bin/python",
+  "-u",
+  "/home/ubuntu/embodied_internship/SmolVLA-LIBERO-d15-bs16/scripts/d15_train_ablation.py",
+  "_eval",
+  "original",
+  "--policy.path=/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/augmented/train-6syi0w4z/output/checkpoints/001000/pretrained_model",
+  "--policy.use_peft=true",
+  "--policy.device=cuda",
+  "--policy.n_action_steps=50",
+  "--env.type=libero",
+  "--env.task=libero_spatial",
+  "--env.task_ids=[0]",
+  "--env.control_mode=relative",
+  "--env.init_states=true",
+  "--env.hard_reset=true",
+  "--eval.n_episodes=10",
+  "--eval.batch_size=1",
+  "--eval.use_async_envs=true",
+  "--seed=1000",
+  "--rename_map={\"observation.images.image\": \"observation.images.camera1\", \"observation.images.image2\": \"observation.images.camera2\"}",
+  "--output_dir=/home/ubuntu/embodied_internship/smolvla-libero-study/evidence/d15/ablation-5qxypnlx/augmented/original/eval-a4bf7ary/rollouts"
+]
