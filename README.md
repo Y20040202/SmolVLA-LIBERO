@@ -91,17 +91,17 @@ python -u scripts/d13.py train \
 | `evidence/d13/lora-smoke-*/train.log` | 100 步完成、loss 有限及可训练参数量 |
 | `evidence/d13/lora-smoke-*/adapters.json` | 包含 adapter 配置和权重的检查点目录 |
 
-[训练入口](scripts/d13.py) · [训练完成记录](evidence/d13/reported-training.json) · [固定的 LIBERO 数据版本](https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)
+[训练入口](scripts/d13.py) · [36/9 分组](evidence/d13/split.json) · [100 步训练日志](evidence/d13/lora-smoke-20261201T061550723734Z/train.log) · [固定的 LIBERO 数据版本](https://huggingface.co/datasets/lerobot/libero/tree/a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4)
 
 ## D14 重载与配对评测
 
-D13 adapter 已在独立进程重载。先用 D12 的初态 0、1 验证闭环，再扩展为 10 对初态，按实际初态日志匹配公开基线和 LoRA 的回合。[重载与初态日志](evidence/d14/pilot-audit-excerpt.txt) · [配对成绩记录](evidence/d14/reported-paired-results.csv)
+D13 adapter 已在独立进程重载。先用 D12 的初态 0、1 验证闭环，再扩展为 10 对初态，按实际初态日志匹配公开基线和 LoRA 的回合。[实际初态](evidence/d14/paired10-20261201-143558/baseline-initial-states.txt) · [公开基线评测](evidence/d14/paired10-20261201-143558/baseline/eval_info.json) · [LoRA 评测](evidence/d14/paired10-20261201-143558/lora/eval_info.json)
 
 ## D15 指令改写测试
 
 固定 LoRA 权重、任务、相机、seed 和初态，记录预处理器实际收到的原句和留出改写。初态 2、4、8 在改写条件下转为失败。[十对初态结果](evidence/d15/original-rewrite-pairs.csv) · [实际输入与成功率](evidence/d15/prompt-audit-excerpt.txt)
 
-同预算的两组 LoRA 都从 D12 基座开始，沿用 D13 的 36 条轨迹、batch 16 和 1000 步。增强只作用于训练输入文本。两组分别评测原句与留出改写。实验入口会检查实际采样帧顺序、评测文本和初态。[增强结果](evidence/d15/reported-ablation.csv) · [运行说明](docs/d15-prompt-ablation.md)
+同预算的两组 LoRA 都从 D12 基座开始，沿用 D13 的 36 条轨迹、batch 16 和 1000 步。增强只作用于训练输入文本。两组分别评测原句与留出改写。实验入口会检查实际采样帧顺序、评测文本和初态。[25% 原句保留配对表](evidence/d15/ablation-9dazlq6k/paired-results.csv) · [50% 原句保留配对表](evidence/d15/ablation-5qxypnlx/paired-results.csv) · [运行说明](docs/d15-prompt-ablation.md)
 
 ## 仓库与证据同步
 
@@ -119,6 +119,6 @@ cd SmolVLA-LIBERO
 git pull --ff-only && python3 scripts/sync_d11_d12.py --stages d13-d15
 ```
 
-仓库可直接查阅已提取的 D15 配对记录和终端成绩汇总。同步命令用于补充服务器原始产物与配置。[证据来源与原始目录](docs/smolvla-results.md#原始证据与复现)
+D11–D15 的原始实测证据已归档。服务器生成新一轮结果后可以沿用上面的同步命令。[原始产物索引](docs/smolvla-results.md#原始证据与复现)
 
 [服务器证据同步脚本](scripts/sync_d11_d12.py) · [LeRobot PEFT 文档](https://huggingface.co/docs/lerobot/peft_training)

@@ -17,4 +17,4 @@
 
 先对比两个 1000 步组的改写成功率，再核对增强组的原句成绩和成功转失败的初态。100 步 D13 的 D15 结果作为历史参照。D15 的改写已经在历史评测中观测过，此处用作固定回归指标。额外的独立泛化评估需另留新句和新初态。
 
-代码默认原句保留概率为 25%。复现有不同采样比例的历史实验时，从对应运行的 `plan.json` 取 `original_probability`，让 `training_batch()` 的抽样阈值和写入 `plan.json` 的值一致，然后使用新运行目录。核对实际比例时用 `summary.json` 中 `prompt_counts["0"]` 除以该组总采样数。[已报告的两轮结果](smolvla-results.md#d15--同预算的指令增强)
+代码默认原句保留概率为 25%。复现有不同采样比例的历史实验时，从对应运行的 `plan.json` 取 `original_probability`，让 `training_batch()` 的抽样阈值和写入 `plan.json` 的值一致，然后使用新运行目录。核对实际比例时用 `summary.json` 中 `prompt_counts["0"]` 除以该组总采样数。[25% 实测计划](../evidence/d15/ablation-9dazlq6k/plan.json) · [50% 实测计划](../evidence/d15/ablation-5qxypnlx/plan.json) · [两轮原始结果](smolvla-results.md#d15--同预算的指令增强)
